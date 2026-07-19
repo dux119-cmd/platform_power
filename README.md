@@ -19,7 +19,7 @@ Add the follow single line:
 SUBSYSTEM=="powercap", ACTION=="add", RUN+="/bin/chmod -R a+rX /sys%p"
 ```
 
-Run the following:
+Run the following to apply the change (one-time, it will be applied automatically on reboots):
 ```shell
 sudo udevadm control --reload-rules
 sudo udevadm trigger --action=add -s powercap
