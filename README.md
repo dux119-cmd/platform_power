@@ -32,7 +32,9 @@ g++ -std=c++23 -Os -fno-exceptions -fno-rtti -s -o platform_power platform_power
 sudo cp platform_power /usr/local/bin/
 ```
 
-## Example usage as a fastfetch line item (added as a module in `~/.config/fastfetch/config.jsonc`):
+## Fastfetch example
+
+Add the following as a module in your `~/.config/fastfetch/config.jsonc`:
 
 ```json
     {
