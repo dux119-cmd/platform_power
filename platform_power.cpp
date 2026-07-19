@@ -37,8 +37,8 @@ constexpr std::string_view kZonePrefix = "intel-rapl:";
 constexpr std::chrono::microseconds kSampleInterval{500'000};
 
 struct Zone {
-	fs::path path;
-	std::string name;
+	fs::path path    = {};
+	std::string name = {};
 };
 
 constexpr double microjoules_to_watts(std::int64_t delta_uj,
@@ -76,9 +76,10 @@ constexpr std::int64_t unwrap_delta(std::int64_t delta_uj,
 	}
 
 	std::int64_t value = {};
-	auto [ptr, ec]     = std::from_chars(line->data(),
-	                                     line->data() + line->size(),
-	                                     value);
+
+	auto [ptr, ec] = std::from_chars(line->data(),
+	                                 line->data() + line->size(),
+	                                 value);
 	if (ec != std::errc{}) {
 		return {};
 	}
@@ -97,7 +98,8 @@ constexpr std::int64_t unwrap_delta(std::int64_t delta_uj,
 		return {};
 	}
 
-	std::optional<Zone> fallback     = {};
+	std::optional<Zone> fallback = {};
+
 	const fs::directory_iterator end = {};
 
 	while (it != end) {
@@ -129,7 +131,8 @@ constexpr std::int64_t unwrap_delta(std::int64_t delta_uj,
 }
 
 struct Sample {
-	std::int64_t energy_uj                   = {};
+	std::int64_t energy_uj = {};
+
 	std::chrono::steady_clock::time_point at = {};
 };
 
@@ -187,11 +190,14 @@ int main()
 		return 1;
 	}
 
-	char buf[16]   = {};
+	char buf[16] = {};
+
 	auto [ptr, ec] = std::to_chars(
 	        buf, buf + sizeof(buf), *watts, std::chars_format::fixed, 2);
 	*ptr = '\0';
+
 	std::fputs(buf, stdout);
 	std::fputs(" W\n", stdout);
+
 	return 0;
 }
